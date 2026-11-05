@@ -22,9 +22,10 @@ services:
         value: "true"
       - key: JWT_SECRET
         generateValue: true
-      # URL del frontend, separada por comas. Sin esto, CORS solo permite localhost.
+      # URL del frontend, separada por comas. Sin esto, CORS solo permite el
+      # origen de producción por defecto. Se admiten comodines (https://*.vercel.app).
       - key: CORS_ORIGINS
-        sync: false
+        value: https://tortilleria-la-abuelita.vercel.app
       # Token para habilitar GET /api/seed en producción (opcional).
       - key: SEED_TOKEN
         generateValue: true
