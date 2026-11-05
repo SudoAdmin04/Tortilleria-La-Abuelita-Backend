@@ -38,14 +38,14 @@ async function bootstrap() {
 
   if (!isProd) {
     const doc = new DocumentBuilder()
-      .setTitle('Finanzas Personales API')
+      .setTitle('Tortillería La Abuelita API')
       .setVersion('0.1.0')
-      .setContact('Capital Flow', 'http://localhost:5002', 'soporte@capitalflow.local')
+      .setContact('Tortilleria La Abuelita', 'http://localhost:5002', 'soporte@capitalflow.local')
       .addBearerAuth()
       .build();
     const document = SwaggerModule.createDocument(app, doc);
     SwaggerModule.setup('api/docs', app, document, {
-      customSiteTitle: 'Capital Flow API — Docs',
+      customSiteTitle: 'Tortilleria API — Docs',
       swaggerOptions: { persistAuthorization: true, tagsSorter: 'alpha', operationsSorter: 'alpha' },
     });
   }

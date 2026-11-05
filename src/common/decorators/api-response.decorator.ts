@@ -18,7 +18,10 @@ export interface ApiGlobalResponseOptions {
   type?: Type<any> | (() => Type<any>) | [Type<any>];
   isArray?: boolean;
   message?: string;
+  /** Catálogo: `{ message, data, total }` (con `data` como arreglo si `isArray`). */
   paginated?: boolean;
+  /** Lista transaccional: `{ message, items, total, page, limit, pages }`. */
+  pagePaginated?: boolean;
 }
 
 export function ApiGlobalResponse(options: ApiGlobalResponseOptions = {}) {
@@ -29,13 +32,33 @@ export function ApiGlobalResponse(options: ApiGlobalResponseOptions = {}) {
     isArray = false,
     message = 'Operación realizada con éxito',
     paginated = false,
+    pagePaginated = false,
   } = options;
 
   const targetType = Array.isArray(type) ? type[0] : type;
 
   let responseSchema: ApiResponseOptions;
 
-  if (paginated) {
+  if (pagePaginated) {
+    const itemsSchema = targetType
+      ? { type: 'array', items: { $ref: getSchemaPath(targetType) } }
+      : { type: 'array', items: { type: 'object' } };
+
+    responseSchema = {
+      schema: {
+        type: 'object',
+        properties: {
+          message: { type: 'string', example: message },
+          items: itemsSchema,
+          total: { type: 'number', example: 10 },
+          page: { type: 'number', example: 1 },
+          limit: { type: 'number', example: 25 },
+          pages: { type: 'number', example: 1 },
+        },
+      },
+      description,
+    };
+  } else if (paginated) {
     const dataSchema = targetType
       ? isArray
         ? {

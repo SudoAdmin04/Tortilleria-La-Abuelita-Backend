@@ -2,7 +2,7 @@
   "name": "finanzas-api",
   "version": "0.1.0",
   "private": true,
-  "description": "Backend del sistema de finanzas personales (Capital Flow) - NestJS + TypeORM + PostgreSQL",
+  "description": "Backend del sistema de tortilleria - NestJS + TypeORM + PostgreSQL",
   "packageManager": "pnpm@12.16.1",
   "engines": {
     "node": ">=20 <25"

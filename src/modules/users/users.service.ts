@@ -155,7 +155,9 @@ export class UsersService {
 
   /** Asigna (o retira con null) el rol de un usuario. Solo admin (ver UsersController). */
   async setRole(userId: string, roleId: number | null) {
-    const user = await this.findOne(userId);
+    // Se carga sin la relación `role` para que el FK (`roleId`) sea la única fuente de verdad.
+    const user = await this.repo.findOne({ where: { id: userId } });
+    if (!user) throw new NotFoundException('Usuario no encontrado');
     if (roleId) await this.requireRole(roleId);
     user.roleId = roleId;
     await this.repo.save(user);

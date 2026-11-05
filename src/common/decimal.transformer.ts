@@ -11,3 +11,13 @@ export const decimalTransformer: ValueTransformer = {
 export function round2(n: number): number {
   return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 }
+
+/** Redondeo para cantidades de inventario (3 decimales). */
+export function round3(n: number): number {
+  return Math.round((Number(n) + Number.EPSILON) * 1000) / 1000;
+}
+
+/** Redondeo para costos unitarios (4 decimales). */
+export function round4(n: number): number {
+  return Math.round((Number(n) + Number.EPSILON) * 10000) / 10000;
+}

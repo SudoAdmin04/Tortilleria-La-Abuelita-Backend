@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-# Finanzas Personales API (Capital Flow)
+# TORTILLERIA LA ABUELITA
 
 Backend en **NestJS 10 + TypeORM + PostgreSQL** que da soporte a las 5 pantallas del diseño
 (Dashboard, Transacciones, Presupuestos, Analíticas y Cuentas) y reproduce la lógica de tu hoja de Excel.
@@ -20,7 +20,7 @@ liquidez **20,830**.
 
 ```bash
 curl -X POST localhost:3001/api/auth/login -H 'Content-Type: application/json' \
-  -d '{"email":"alan@example.com","password":"CambiaEstaClave123!"}'
+  -d '{"email":"user@example.com","password":"CambiaEstaClave123!"}'
 curl "localhost:3001/api/reports/dashboard?year=2025&month=10" -H "Authorization: Bearer <token>"
 ```
 
@@ -106,6 +106,6 @@ Mapa pantalla → endpoint: **Dashboard** → `reports/dashboard` · **Transacci
 3. No incluido aún: refresh tokens, importación CSV/OFX de extractos, forecast Q4, tests automatizados.
 4. Estructura lista para crecer: un módulo por dominio en `src/modules/*` (entity, dto, service, controller, module).
 =======
-# Capital-Flow-Backend
+# Tortilleria-Backend
 Sistema modular para la gestion de finanzas personales y control de gastos de usuarios, monitoreo de estados de cuenta y servicios financieros
 >>>>>>> 7c2b7acbe97fda2cc8ce9c20823bc438131bc848

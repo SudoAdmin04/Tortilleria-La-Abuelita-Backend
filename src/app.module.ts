@@ -9,13 +9,21 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { AccountsModule } from './modules/accounts/accounts.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { BudgetsModule } from './modules/budgets/budgets.module';
+import { BusinessReportsModule } from './modules/business-reports/business-reports.module';
 import { CategoriesModule } from './modules/categories/categories.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { DebtsModule } from './modules/debts/debts.module';
 import { ExportsModule } from './modules/exports/exports.module';
 import { HealthModule } from './modules/health/health.module';
+import { InventoryModule } from './modules/inventory/inventory.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { ProductionModule } from './modules/production/production.module';
+import { ProductsModule } from './modules/products/products.module';
+import { PurchasesModule } from './modules/purchases/purchases.module';
 import { ReportsModule } from './modules/reports/reports.module';
+import { SalesModule } from './modules/sales/sales.module';
+import { SuppliersModule } from './modules/suppliers/suppliers.module';
+import { SuppliesModule } from './modules/supplies/supplies.module';
 import { RoleScreensModule } from './modules/role-screens/role-screens.module';
 import { RolesModule } from './modules/roles/roles.module';
 import { SavingsGoalsModule } from './modules/savings-goals/savings-goals.module';
@@ -47,6 +55,14 @@ import { UsersModule } from './modules/users/users.module';
     BudgetsModule,
     SavingsGoalsModule,
     DebtsModule,
+    SuppliersModule,
+    SuppliesModule,
+    ProductsModule,
+    InventoryModule,
+    PurchasesModule,
+    SalesModule,
+    ProductionModule,
+    BusinessReportsModule,
     ReportsModule,
     DashboardModule,
     ExportsModule,

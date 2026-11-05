@@ -39,10 +39,10 @@ export class UserCatalogResponseDto {
   @ApiProperty({ example: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890', format: 'uuid' })
   id: string;
 
-  @ApiProperty({ example: 'Alan' })
+  @ApiProperty({ example: 'Luiz' })
   name: string;
 
-  @ApiProperty({ example: 'alan@example.com' })
+  @ApiProperty({ example: 'user@example.com' })
   email: string;
 
   @ApiProperty({ example: 'MXN' })
