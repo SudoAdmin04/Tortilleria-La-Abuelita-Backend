@@ -299,34 +299,70 @@ export const roles: SeedRole[] = [
   },
 ];
 
+/**
+ * Catálogo de pantallas del sidebar.
+ *
+ * Convención de agrupación (2 niveles máximo; el menú del frontend solo
+ * resuelve hijos directos):
+ *   - `parentRef` es la posición 1-based de la pantalla padre **dentro de este
+ *     mismo arreglo**, por lo que el padre siempre debe declararse antes.
+ *     Es lo que define la jerarquía del sidebar.
+ *   - `module` es la sección lógica: todas las pantallas de una misma sección
+ *     comparten el mismo valor (`finanzas`, `reportes`, `ordenes`,
+ *     `inventario`, `sistema`).
+ *   - Las pantallas de área (Finanzas, Reportes, Órdenes, Inventario,
+ *     Configuración) conservan un `path` real: son navegables y agrupan a sus
+ *     hijas. Si un rol no tiene la pantalla padre, sus hijas se muestran como
+ *     entradas de primer nivel (fallback del frontend).
+ */
 export const screens: SeedScreen[] = [
+  // --- Finanzas ---------------------------------------------------------
+  {
+    name: 'Finanzas',
+    path: '/finanzas',
+    icon: 'i-lucide-chart-pie',
+    order: 10,
+    module: 'finanzas',
+  },
   {
     name: 'Dashboard',
     path: '/dashboard',
     icon: 'i-lucide-layout-dashboard',
-    order: 10,
+    order: 20,
     module: 'finanzas',
+    parentRef: 1,
   },
   {
     name: 'Transacciones',
     path: '/transacciones',
     icon: 'i-lucide-arrow-left-right',
-    order: 20,
+    order: 30,
     module: 'finanzas',
+    parentRef: 1,
   },
   {
     name: 'Presupuestos',
     path: '/presupuestos',
     icon: 'i-lucide-wallet',
-    order: 30,
-    module: 'finanzas',
-  },
-  {
-    name: 'Reportes',
-    path: '/reportes',
-    icon: 'i-lucide-files',
     order: 40,
     module: 'finanzas',
+    parentRef: 1,
+  },
+  {
+    name: 'Detalle de presupuesto',
+    path: '/presupuestos/[id]',
+    icon: 'i-lucide-file-text',
+    order: 41,
+    module: 'finanzas',
+    parentRef: 1,
+  },
+  {
+    name: 'Calendario de presupuestos',
+    path: '/presupuestos/calendario',
+    icon: 'i-lucide-calendar-days',
+    order: 42,
+    module: 'finanzas',
+    parentRef: 1,
   },
   {
     name: 'Cuentas',
@@ -334,7 +370,141 @@ export const screens: SeedScreen[] = [
     icon: 'i-lucide-landmark',
     order: 50,
     module: 'finanzas',
+    parentRef: 1,
   },
+  {
+    name: 'Categorías',
+    path: '/categorias',
+    icon: 'i-lucide-tags',
+    order: 60,
+    module: 'finanzas',
+    parentRef: 1,
+  },
+  {
+    name: 'Metas de ahorro',
+    path: '/metas-ahorro',
+    icon: 'i-lucide-piggy-bank',
+    order: 70,
+    module: 'finanzas',
+    parentRef: 1,
+  },
+  {
+    name: 'Deudas',
+    path: '/deudas',
+    icon: 'i-lucide-hand-coins',
+    order: 80,
+    module: 'finanzas',
+    parentRef: 1,
+  },
+
+  // --- Reportes ---------------------------------------------------------
+  {
+    name: 'Reportes',
+    path: '/reportes',
+    icon: 'i-lucide-files',
+    order: 90,
+    module: 'reportes',
+  },
+  {
+    name: 'Analíticas',
+    path: '/reportes/analiticas',
+    icon: 'i-lucide-chart-no-axes-combined',
+    order: 91,
+    module: 'reportes',
+    parentRef: 11,
+  },
+  {
+    name: 'Reporte de presupuestos',
+    path: '/reportes/presupuestos',
+    icon: 'i-lucide-wallet',
+    order: 92,
+    module: 'reportes',
+    parentRef: 11,
+  },
+  {
+    name: 'Reportes del negocio',
+    path: '/reportes/negocio',
+    icon: 'i-lucide-chart-column',
+    order: 93,
+    module: 'reportes',
+    parentRef: 11,
+  },
+  {
+    name: 'Estado de resultados',
+    path: '/reportes/resultados',
+    icon: 'i-lucide-scale',
+    order: 94,
+    module: 'reportes',
+    parentRef: 11,
+  },
+
+  // --- Órdenes ----------------------------------------------------------
+  {
+    name: 'Órdenes',
+    path: '/ordenes',
+    icon: 'i-lucide-clipboard-list',
+    order: 100,
+    module: 'ordenes',
+  },
+  {
+    name: 'Ventas',
+    path: '/ventas',
+    icon: 'i-lucide-shopping-cart',
+    order: 110,
+    module: 'ordenes',
+    parentRef: 16,
+  },
+  {
+    name: 'Compras',
+    path: '/compras',
+    icon: 'i-lucide-truck',
+    order: 120,
+    module: 'ordenes',
+    parentRef: 16,
+  },
+
+  // --- Inventario -------------------------------------------------------
+  {
+    name: 'Inventario',
+    path: '/inventario',
+    icon: 'i-lucide-boxes',
+    order: 130,
+    module: 'inventario',
+  },
+  {
+    name: 'Productos',
+    path: '/productos',
+    icon: 'i-lucide-cookie',
+    order: 131,
+    module: 'inventario',
+    parentRef: 19,
+  },
+  {
+    name: 'Insumos',
+    path: '/insumos',
+    icon: 'i-lucide-wheat',
+    order: 132,
+    module: 'inventario',
+    parentRef: 19,
+  },
+  {
+    name: 'Proveedores',
+    path: '/proveedores',
+    icon: 'i-lucide-building-2',
+    order: 133,
+    module: 'inventario',
+    parentRef: 19,
+  },
+  {
+    name: 'Producción',
+    path: '/produccion',
+    icon: 'i-lucide-factory',
+    order: 134,
+    module: 'inventario',
+    parentRef: 19,
+  },
+
+  // --- Configuración ----------------------------------------------------
   {
     name: 'Configuración',
     path: '/configuracion',
@@ -348,7 +518,7 @@ export const screens: SeedScreen[] = [
     icon: 'i-lucide-users',
     order: 210,
     module: 'sistema',
-    parentRef: 6,
+    parentRef: 24,
   },
   {
     name: 'Roles',
@@ -356,7 +526,7 @@ export const screens: SeedScreen[] = [
     icon: 'i-lucide-user-shield',
     order: 220,
     module: 'sistema',
-    parentRef: 6,
+    parentRef: 24,
   },
   {
     name: 'Pantallas',
@@ -364,7 +534,7 @@ export const screens: SeedScreen[] = [
     icon: 'i-lucide-monitor',
     order: 230,
     module: 'sistema',
-    parentRef: 6,
+    parentRef: 24,
   },
   {
     name: 'Permisos',
@@ -372,133 +542,15 @@ export const screens: SeedScreen[] = [
     icon: 'i-lucide-shield-user',
     order: 240,
     module: 'sistema',
-    parentRef: 6,
-  },
-  {
-    name: 'Categorías',
-    path: '/categorias',
-    icon: 'i-lucide-tags',
-    order: 45,
-    module: 'catalogos',
-  },
-  {
-    name: 'Metas de ahorro',
-    path: '/metas-ahorro',
-    icon: 'i-lucide-piggy-bank',
-    order: 260,
-    module: 'catalogos',
-  },
-  {
-    name: 'Deudas',
-    path: '/deudas',
-    icon: 'i-lucide-hand-coins',
-    order: 270,
-    module: 'catalogos',
+    parentRef: 24,
   },
   {
     name: 'Notificaciones',
     path: '/configuracion/notificaciones',
     icon: 'i-lucide-bell',
-    order: 280,
-    module: 'catalogos',
-    parentRef: 6,
-  },
-  {
-    name: 'Detalle de presupuesto',
-    path: '/presupuestos/[id]',
-    icon: 'i-lucide-file-text',
-    order: 31,
-    module: 'finanzas',
-    parentRef: 3,
-  },
-  {
-    name: 'Calendario de presupuestos',
-    path: '/presupuestos/calendario',
-    icon: 'i-lucide-calendar-days',
-    order: 32,
-    module: 'finanzas',
-    parentRef: 3,
-  },
-  {
-    name: 'Analíticas',
-    path: '/reportes/analiticas',
-    icon: 'i-lucide-chart-no-axes-combined',
-    order: 41,
-    module: 'finanzas',
-    parentRef: 4,
-  },
-  {
-    name: 'Reporte de presupuestos',
-    path: '/reportes/presupuestos',
-    icon: 'i-lucide-wallet',
-    order: 42,
-    module: 'finanzas',
-    parentRef: 4,
-  },
-  {
-    name: 'Ventas',
-    path: '/ventas',
-    icon: 'i-lucide-shopping-cart',
-    order: 60,
-    module: 'operacion',
-  },
-  {
-    name: 'Compras',
-    path: '/compras',
-    icon: 'i-lucide-truck',
-    order: 70,
-    module: 'operacion',
-  },
-  {
-    name: 'Producción',
-    path: '/produccion',
-    icon: 'i-lucide-factory',
-    order: 80,
-    module: 'operacion',
-  },
-  {
-    name: 'Productos',
-    path: '/productos',
-    icon: 'i-lucide-cookie',
-    order: 90,
-    module: 'inventario',
-  },
-  {
-    name: 'Insumos',
-    path: '/insumos',
-    icon: 'i-lucide-wheat',
-    order: 100,
-    module: 'inventario',
-  },
-  {
-    name: 'Inventario',
-    path: '/inventario',
-    icon: 'i-lucide-boxes',
-    order: 110,
-    module: 'inventario',
-  },
-  {
-    name: 'Proveedores',
-    path: '/proveedores',
-    icon: 'i-lucide-building-2',
-    order: 120,
-    module: 'inventario',
-  },
-  {
-    name: 'Reportes del negocio',
-    path: '/reportes/negocio',
-    icon: 'i-lucide-chart-column',
-    order: 43,
-    module: 'finanzas',
-    parentRef: 4,
-  },
-  {
-    name: 'Estado de resultados',
-    path: '/reportes/resultados',
-    icon: 'i-lucide-scale',
-    order: 44,
-    module: 'finanzas',
-    parentRef: 4,
+    order: 250,
+    module: 'sistema',
+    parentRef: 24,
   },
 ];
 
@@ -579,9 +631,9 @@ const readOnly = (pantallaRef: number): SeedRoleScreen => ({
 const ALL_SCREENS = Array.from({ length: screens.length }, (_, i) => i + 1);
 
 // Pantallas de operación que usa el encargado (no incluye RBAC).
-const ENCARGADO_SCREENS = [
-  1, 2, 3, 4, 5, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
-];
+// El arreglo está agrupado por áreas, así que 1..23 cubre Finanzas, Reportes,
+// Órdenes e Inventario; Configuración queda fuera (24..29).
+const ENCARGADO_SCREENS = Array.from({ length: 23 }, (_, i) => i + 1);
 
 export const permisos: SeedRolePermisos[] = [
   // Los roles admin reciben todas las pantallas de forma implícita; se dejan
@@ -598,16 +650,35 @@ export const permisos: SeedRolePermisos[] = [
     rolRef: 4,
     pantallas: [
       // El cajero registra ventas y consulta su operación.
-      fullAccess(19),
-      ...[1, 2, 5, 11, 13, 14].map(readOnly),
+      fullAccess(17), // Ventas
+      ...[
+        1,  // Finanzas (área)
+        2,  // Dashboard
+        3,  // Transacciones
+        7,  // Cuentas
+        8,  // Categorías
+        10, // Deudas
+        16, // Órdenes (área)
+        29, // Notificaciones
+      ].map(readOnly),
     ],
   },
   {
     rolRef: 5,
     pantallas: [
       // Producción e inventario operan compras, lotes, insumos y proveedores.
-      ...[20, 21, 22, 23, 24, 25].map(fullAccess),
-      ...[1, 2, 4, 17, 18, 26, 27].map(readOnly),
+      ...[18, 19, 20, 21, 22, 23].map(fullAccess), // Compras, Inventario, Productos, Insumos, Proveedores, Producción
+      ...[
+        1,  // Finanzas (área)
+        2,  // Dashboard
+        3,  // Transacciones
+        11, // Reportes (área)
+        12, // Analíticas
+        13, // Reporte de presupuestos
+        14, // Reportes del negocio
+        15, // Estado de resultados
+        16, // Órdenes (área)
+      ].map(readOnly),
     ],
   },
 ];
