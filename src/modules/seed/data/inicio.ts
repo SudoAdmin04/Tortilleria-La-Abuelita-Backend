@@ -314,6 +314,8 @@ export const roles: SeedRole[] = [
  *     Configuración) conservan un `path` real: son navegables y agrupan a sus
  *     hijas. Si un rol no tiene la pantalla padre, sus hijas se muestran como
  *     entradas de primer nivel (fallback del frontend).
+ *   - Dashboard, Transacciones y Deudas son pantallas raíz: no llevan
+ *     `parentRef` ni `module` porque no pertenecen a ninguna sección.
  */
 export const screens: SeedScreen[] = [
   // --- Finanzas ---------------------------------------------------------
@@ -324,21 +326,19 @@ export const screens: SeedScreen[] = [
     order: 10,
     module: 'finanzas',
   },
+  // Dashboard, Transacciones y Deudas son pantallas raíz del sidebar: no
+  // dependen de ninguna sección y no llevan `parentRef`.
   {
     name: 'Dashboard',
     path: '/dashboard',
     icon: 'i-lucide-layout-dashboard',
     order: 20,
-    module: 'finanzas',
-    parentRef: 1,
   },
   {
     name: 'Transacciones',
     path: '/transacciones',
     icon: 'i-lucide-arrow-left-right',
     order: 30,
-    module: 'finanzas',
-    parentRef: 1,
   },
   {
     name: 'Presupuestos',
@@ -393,8 +393,6 @@ export const screens: SeedScreen[] = [
     path: '/deudas',
     icon: 'i-lucide-hand-coins',
     order: 80,
-    module: 'finanzas',
-    parentRef: 1,
   },
 
   // --- Reportes ---------------------------------------------------------
