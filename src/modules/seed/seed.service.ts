@@ -170,6 +170,11 @@ export class SeedService {
         }
       }
       if (!screen) {
+        // `parentId` es un @RelationId (solo lectura): para persistir el FK hay
+        // que asignar la relación `parent`, no el id directamente.
+        const parent = s.parentRef
+          ? ({ id: screenIdByRef[s.parentRef] } as Screen)
+          : null;
         screen = await screenRepo.save(
           screenRepo.create({
             name: s.name,
@@ -177,29 +182,32 @@ export class SeedService {
             icon: s.icon ?? null,
             order: s.order ?? 0,
             module: s.module ?? null,
-            parentId: s.parentRef ? screenIdByRef[s.parentRef] : null,
+            parent,
             isActive: s.isActive ?? true,
           }),
         );
         created.screens++;
       } else {
-        // Mantiene path/icon/order/module/parentId alineados si la plantilla cambia.
+        // Mantiene path/icon/order/module/parent alineados si la plantilla cambia.
         const parentId = s.parentRef ? screenIdByRef[s.parentRef] : null;
         const patch = {
           path: s.path ?? null,
           icon: s.icon ?? null,
           order: s.order ?? 0,
           module: s.module ?? null,
-          parentId,
         };
+        const parentChanged = screen.parentId !== parentId;
         if (
+          parentChanged ||
           screen.path !== patch.path ||
           screen.icon !== patch.icon ||
           screen.order !== patch.order ||
-          screen.module !== patch.module ||
-          screen.parentId !== patch.parentId
+          screen.module !== patch.module
         ) {
           Object.assign(screen, patch);
+          if (parentChanged) {
+            screen.parent = parentId ? ({ id: parentId } as Screen) : null;
+          }
           await screenRepo.save(screen);
         }
       }
@@ -264,6 +272,19 @@ export class SeedService {
           Object.assign(existing, flags);
           await roleScreenRepo.save(existing);
         }
+      }
+
+      // La plantilla del seed es la fuente de verdad para los roles que
+      // administra: elimina asignaciones viejas que ya no pertenecen al rol
+      // (por ejemplo, pantallas que cambiaron de sección).
+      const allowedScreenIds = entry.pantallas.map((p) => screenIdByRef[p.pantallaRef]);
+      if (allowedScreenIds.length) {
+        await roleScreenRepo
+          .createQueryBuilder()
+          .delete()
+          .where('"roleId" = :roleId', { roleId })
+          .andWhere('"screenId" NOT IN (:...screenIds)', { screenIds: allowedScreenIds })
+          .execute();
       }
     }
 

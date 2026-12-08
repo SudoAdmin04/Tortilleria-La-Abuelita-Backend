@@ -69,7 +69,7 @@ export class PermisosService {
         screenId: a.screen.id,
         screen: a.screen.name,
         parentId: a.screen.parentId ?? null,
-        module: a.module,
+        module: a.screen.module,
         path: a.screen.path,
         icon: a.screen.icon,
         canRead: a.canRead,
