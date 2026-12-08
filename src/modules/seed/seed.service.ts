@@ -74,7 +74,7 @@ const OPERATION_ORDER: Record<SeedOperation['kind'], number> = {
  * 9. budgets -> 10. budget_adjustments -> 11. budget_calendar_events
  * 12. savings_goals -> 13. notifications
  * 14. suppliers -> 15. supplies -> 16. products (+ recetas)
- * 17. compras / producción / ventas de noviembre 2026, intercaladas por fecha
+ * 17. compras / producción / ventas de noviembre y diciembre de 2026, intercaladas por fecha
  *     para que el kardex y los saldos de inventario sean coherentes.
  *
  * No hace TRUNCATE: es re-ejecutable y no borra datos. Los catálogos y la

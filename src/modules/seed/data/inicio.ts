@@ -11,6 +11,7 @@ import {
   TransactionStatus,
   TransactionType,
 } from '../../../common/enums';
+import { round2 } from '../../../common/decimal.transformer';
 
 // ---------------------------------------------------------------------------
 // Contratos de la data semilla
@@ -254,13 +255,15 @@ export interface SeedSale {
 
 /**
  * Dueño de toda la data operativa/financiera de ejemplo (proveedores,
- * insumos, productos, compras, producción y ventas de noviembre 2026).
+ * insumos, productos, compras, producción y ventas de noviembre y diciembre
+ * de 2026).
  */
 export const DEMO_USER_REF = 6;
 export const DEMO_USER_EMAIL = 'claudiaHueda@tortilleria.com';
 export const DEMO_USER_PASSWORD = 'Coquetita8#';
 export const DEMO_YEAR = 2026;
-export const DEMO_MONTH = 11;
+/** Meses con operación completa de ejemplo: 11 = noviembre, 12 = diciembre. */
+export const DEMO_MONTHS = [11, 12] as const;
 
 // ---------------------------------------------------------------------------
 // Roles y pantallas
@@ -818,9 +821,20 @@ export const deudas: SeedDebt[] = [
     dueDate: '2026-12-05',
     notes: 'Pedido de mayoreo de la última semana de noviembre.',
   },
+  {
+    usuarioRef: DEMO_USER_REF,
+    name: 'Compra de refrigerador industrial',
+    counterparty: 'Refrigeración Industrial MTY',
+    reference: 'EQP-2026-12',
+    direction: DebtDirection.PAYABLE,
+    principalAmount: 18500,
+    status: DebtStatus.OPEN,
+    dueDate: '2027-06-30',
+    notes: 'Equipo nuevo para el área de producción. Abonos mensuales de $1,500.',
+  },
 ];
 
-// --- Movimientos manuales de noviembre 2026 (las ventas/compras generan los suyos) ---
+// --- Movimientos manuales de noviembre y diciembre 2026 (las ventas/compras generan los suyos) ---
 export const transacciones: SeedTransaction[] = [
   {
     usuarioRef: DEMO_USER_REF,
@@ -967,36 +981,252 @@ export const transacciones: SeedTransaction[] = [
     paymentMethod: PaymentMethod.CASH,
     status: TransactionStatus.RECONCILED,
   },
+
+  // --- Diciembre 2026 ---
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.renta,
+    type: TransactionType.EXPENSE,
+    amount: 8500,
+    date: '2026-12-01',
+    concept: 'Renta del local (diciembre)',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.luz,
+    type: TransactionType.EXPENSE,
+    amount: 1500,
+    date: '2026-12-03',
+    concept: 'Pago de luz de diciembre',
+    paymentMethod: PaymentMethod.DEBIT_CARD,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.agua,
+    type: TransactionType.EXPENSE,
+    amount: 320,
+    date: '2026-12-04',
+    concept: 'Pago de agua de diciembre',
+    paymentMethod: PaymentMethod.DEBIT_CARD,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.internet,
+    type: TransactionType.EXPENSE,
+    amount: 899,
+    date: '2026-12-05',
+    concept: 'Internet y telefonía de diciembre',
+    paymentMethod: PaymentMethod.DEBIT_CARD,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 1,
+    categoriaRef: CAT.mantenimiento,
+    type: TransactionType.EXPENSE,
+    amount: 650,
+    date: '2026-12-07',
+    concept: 'Limpieza y mantenimiento del local (diciembre)',
+    paymentMethod: PaymentMethod.CASH,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 1,
+    categoriaRef: CAT.otrosIngresos,
+    type: TransactionType.INCOME,
+    amount: 750,
+    date: '2026-12-10',
+    concept: 'Venta de costales vacíos (diciembre)',
+    paymentMethod: PaymentMethod.CASH,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.licencias,
+    type: TransactionType.EXPENSE,
+    amount: 500,
+    date: '2026-12-12',
+    concept: 'Refrendo de licencia de funcionamiento (diciembre)',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.sueldos,
+    type: TransactionType.EXPENSE,
+    amount: 9500,
+    date: '2026-12-15',
+    concept: 'Sueldos primera quincena de diciembre',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    destinoRef: 3,
+    type: TransactionType.TRANSFER,
+    amount: 3000,
+    date: '2026-12-16',
+    concept: 'Traspaso al ahorro del negocio (diciembre)',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 3,
+    categoriaRef: CAT.fondoReposicion,
+    type: TransactionType.EXPENSE,
+    amount: 2000,
+    date: '2026-12-16',
+    concept: 'Aporte al fondo de reposición (diciembre)',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 3,
+    categoriaRef: CAT.fondoEmergencia,
+    type: TransactionType.EXPENSE,
+    amount: 1000,
+    date: '2026-12-17',
+    concept: 'Aporte al fondo de emergencia (diciembre)',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.prestaciones,
+    type: TransactionType.EXPENSE,
+    amount: 8000,
+    date: '2026-12-18',
+    concept: 'Aguinaldo al personal',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.impuestos,
+    type: TransactionType.EXPENSE,
+    amount: 5200,
+    date: '2026-12-20',
+    concept: 'Pago provisional de impuestos (diciembre)',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.prestamos,
+    deudaRef: 1,
+    type: TransactionType.EXPENSE,
+    amount: 3500,
+    date: '2026-12-25',
+    concept: 'Abono préstamo bancario (dic)',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+    reference: 'CRED-2026-12',
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.prestamos,
+    deudaRef: 4,
+    type: TransactionType.EXPENSE,
+    amount: 1500,
+    date: '2026-12-28',
+    concept: 'Abono refrigerador industrial (dic)',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+    reference: 'EQP-2026-12',
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 2,
+    categoriaRef: CAT.sueldos,
+    type: TransactionType.EXPENSE,
+    amount: 9500,
+    date: '2026-12-30',
+    concept: 'Sueldos segunda quincena de diciembre',
+    paymentMethod: PaymentMethod.BANK_TRANSFER,
+    status: TransactionStatus.RECONCILED,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    cuentaRef: 1,
+    categoriaRef: CAT.otrosIngresos,
+    type: TransactionType.INCOME,
+    amount: 1200,
+    date: '2026-12-30',
+    concept: 'Venta de tambos y tarimas (diciembre)',
+    paymentMethod: PaymentMethod.CASH,
+    status: TransactionStatus.RECONCILED,
+  },
 ];
 
-// --- Presupuestos de noviembre 2026 (refs 1-20) ---
-export const presupuestos: SeedBudget[] = [
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.ventas, year: DEMO_YEAR, month: DEMO_MONTH, amount: 90000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.ventasMostrador, year: DEMO_YEAR, month: DEMO_MONTH, amount: 70000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.ventasMayoreo, year: DEMO_YEAR, month: DEMO_MONTH, amount: 15000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.otrosIngresos, year: DEMO_YEAR, month: DEMO_MONTH, amount: 5000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.comprasInsumos, year: DEMO_YEAR, month: DEMO_MONTH, amount: 40000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.harinaMaiz, year: DEMO_YEAR, month: DEMO_MONTH, amount: 2500 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.masaNixtamal, year: DEMO_YEAR, month: DEMO_MONTH, amount: 33000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.empaques, year: DEMO_YEAR, month: DEMO_MONTH, amount: 2200 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.gasEnergia, year: DEMO_YEAR, month: DEMO_MONTH, amount: 1200 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.operacion, year: DEMO_YEAR, month: DEMO_MONTH, amount: 18000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.renta, year: DEMO_YEAR, month: DEMO_MONTH, amount: 8500 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.luz, year: DEMO_YEAR, month: DEMO_MONTH, amount: 1600 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.agua, year: DEMO_YEAR, month: DEMO_MONTH, amount: 400 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.internet, year: DEMO_YEAR, month: DEMO_MONTH, amount: 900 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.mantenimiento, year: DEMO_YEAR, month: DEMO_MONTH, amount: 800 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.personal, year: DEMO_YEAR, month: DEMO_MONTH, amount: 19000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.sueldos, year: DEMO_YEAR, month: DEMO_MONTH, amount: 19000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.impuestosTramites, year: DEMO_YEAR, month: DEMO_MONTH, amount: 5000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.impuestos, year: DEMO_YEAR, month: DEMO_MONTH, amount: 4800 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.licencias, year: DEMO_YEAR, month: DEMO_MONTH, amount: 500 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.ahorro, year: DEMO_YEAR, month: DEMO_MONTH, amount: 3000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.fondoReposicion, year: DEMO_YEAR, month: DEMO_MONTH, amount: 2000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.fondoEmergencia, year: DEMO_YEAR, month: DEMO_MONTH, amount: 1000 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.deudas, year: DEMO_YEAR, month: DEMO_MONTH, amount: 3500 },
-  { usuarioRef: DEMO_USER_REF, categoriaRef: CAT.prestamos, year: DEMO_YEAR, month: DEMO_MONTH, amount: 3500 },
+// --- Presupuestos mensuales (noviembre y diciembre 2026) ---
+
+/**
+ * Techos mensuales base por categoría. Diciembre aplica un factor mayor
+ * (temporada navideña) para que el comparativo entre meses y los ajustes de
+ * presupuesto tengan sentido.
+ *
+ * Orden: primero se generan los 25 presupuestos de noviembre (refs 1-25) y
+ * después los 25 de diciembre (refs 26-50), por lo que las refs usadas en
+ * `ajustesPresupuesto` y `eventosCalendario` son estables.
+ */
+const PRESUPUESTOS_BASE: Array<{ categoriaRef: number; amount: number }> = [
+  { categoriaRef: CAT.ventas, amount: 90000 },
+  { categoriaRef: CAT.ventasMostrador, amount: 70000 },
+  { categoriaRef: CAT.ventasMayoreo, amount: 15000 },
+  { categoriaRef: CAT.otrosIngresos, amount: 5000 },
+  { categoriaRef: CAT.comprasInsumos, amount: 40000 },
+  { categoriaRef: CAT.harinaMaiz, amount: 2500 },
+  { categoriaRef: CAT.masaNixtamal, amount: 33000 },
+  { categoriaRef: CAT.empaques, amount: 2200 },
+  { categoriaRef: CAT.gasEnergia, amount: 1200 },
+  { categoriaRef: CAT.operacion, amount: 18000 },
+  { categoriaRef: CAT.renta, amount: 8500 },
+  { categoriaRef: CAT.luz, amount: 1600 },
+  { categoriaRef: CAT.agua, amount: 400 },
+  { categoriaRef: CAT.internet, amount: 900 },
+  { categoriaRef: CAT.mantenimiento, amount: 800 },
+  { categoriaRef: CAT.personal, amount: 19000 },
+  { categoriaRef: CAT.sueldos, amount: 19000 },
+  { categoriaRef: CAT.impuestosTramites, amount: 5000 },
+  { categoriaRef: CAT.impuestos, amount: 4800 },
+  { categoriaRef: CAT.licencias, amount: 500 },
+  { categoriaRef: CAT.ahorro, amount: 3000 },
+  { categoriaRef: CAT.fondoReposicion, amount: 2000 },
+  { categoriaRef: CAT.fondoEmergencia, amount: 1000 },
+  { categoriaRef: CAT.deudas, amount: 3500 },
+  { categoriaRef: CAT.prestamos, amount: 3500 },
 ];
+
+const buildPresupuestos = (year: number, month: number, factor: number): SeedBudget[] =>
+  PRESUPUESTOS_BASE.map((p) => ({
+    usuarioRef: DEMO_USER_REF,
+    categoriaRef: p.categoriaRef,
+    year,
+    month,
+    amount: round2(p.amount * factor),
+  }));
+
+export const presupuestos: SeedBudget[] = DEMO_MONTHS.flatMap((month, i) =>
+  buildPresupuestos(DEMO_YEAR, month, i === 0 ? 1 : 1.08),
+);
 
 // --- Historial de ajustes (refs 1-based a `presupuestos`) ---
 export const ajustesPresupuesto: SeedBudgetAdjustment[] = [
@@ -1016,9 +1246,27 @@ export const ajustesPresupuesto: SeedBudgetAdjustment[] = [
     reason: 'Ajuste de nómina de noviembre',
     source: AdjustmentSource.MANUAL,
   },
+  {
+    usuarioRef: DEMO_USER_REF,
+    // Diciembre: ref 32 = masa y nixtamal (33,000 -> 35,640).
+    presupuestoRef: 32,
+    previousAmount: 33000,
+    newAmount: 35640,
+    reason: 'Ajuste de diciembre por incremento en la masa',
+    source: AdjustmentSource.MANUAL,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    // Diciembre: ref 42 = sueldos (19,000 -> 20,520 con factor de temporada).
+    presupuestoRef: 42,
+    previousAmount: 19000,
+    newAmount: 20520,
+    reason: 'Ajuste de diciembre por aguinaldo y bono de temporada',
+    source: AdjustmentSource.MANUAL,
+  },
 ];
 
-// --- Calendario de presupuestos de noviembre 2026 ---
+// --- Calendario de presupuestos de noviembre y diciembre 2026 ---
 export const eventosCalendario: SeedCalendarEvent[] = [
   {
     usuarioRef: DEMO_USER_REF,
@@ -1097,6 +1345,85 @@ export const eventosCalendario: SeedCalendarEvent[] = [
     notes: 'Cierre de nómina del mes',
     isAllDay: true,
   },
+
+  // --- Diciembre 2026 ---
+  {
+    usuarioRef: DEMO_USER_REF,
+    categoriaRef: CAT.renta,
+    presupuestoRef: 36,
+    title: 'Renta del local (diciembre)',
+    amount: 8500,
+    startDate: '2026-12-01',
+    endDate: '2026-12-01',
+    notes: 'Pago puntual el día 1',
+    isAllDay: true,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    categoriaRef: CAT.luz,
+    presupuestoRef: 37,
+    title: 'Pago de luz (diciembre)',
+    amount: 1500,
+    startDate: '2026-12-03',
+    endDate: '2026-12-03',
+    notes: 'Domiciliado a tarjeta',
+    isAllDay: true,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    categoriaRef: CAT.sueldos,
+    presupuestoRef: 42,
+    title: 'Sueldos primera quincena de diciembre',
+    amount: 9500,
+    startDate: '2026-12-15',
+    endDate: '2026-12-15',
+    notes: 'Transferencia a nómina',
+    isAllDay: true,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    categoriaRef: CAT.ahorro,
+    presupuestoRef: 46,
+    title: 'Traspaso al ahorro (diciembre)',
+    amount: 3000,
+    startDate: '2026-12-16',
+    endDate: '2026-12-16',
+    notes: 'Fondo de reposición del negocio',
+    isAllDay: true,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    categoriaRef: CAT.impuestos,
+    presupuestoRef: 44,
+    title: 'Pago provisional de impuestos (diciembre)',
+    amount: 5200,
+    startDate: '2026-12-20',
+    endDate: '2026-12-20',
+    notes: 'Declaración mensual',
+    isAllDay: true,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    categoriaRef: CAT.prestamos,
+    presupuestoRef: 50,
+    title: 'Abono préstamo bancario (diciembre)',
+    amount: 3500,
+    startDate: '2026-12-25',
+    endDate: '2026-12-25',
+    notes: 'Mensualidad de diciembre',
+    isAllDay: true,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    categoriaRef: CAT.sueldos,
+    presupuestoRef: 42,
+    title: 'Sueldos segunda quincena de diciembre',
+    amount: 9500,
+    startDate: '2026-12-30',
+    endDate: '2026-12-30',
+    notes: 'Cierre de nómina del año',
+    isAllDay: true,
+  },
 ];
 
 // --- Metas de ahorro ---
@@ -1124,7 +1451,7 @@ export const notificaciones: SeedNotification[] = [
   {
     usuarioRef: DEMO_USER_REF,
     title: 'Bienvenido a Tortillería La Abuelita',
-    body: 'Tu cuenta demo ya tiene datos de noviembre 2026: ventas, compras, producción e inventario.',
+    body: 'Tu cuenta demo ya tiene datos de noviembre y diciembre de 2026: ventas, compras, producción e inventario.',
     type: NotificationType.SUCCESS,
   },
   {
@@ -1144,6 +1471,24 @@ export const notificaciones: SeedNotification[] = [
     title: 'Pago a proveedor próximo',
     body: 'El crédito con Masa y Nixtamal del Valle vence el 15 de diciembre de 2026.',
     type: NotificationType.WARNING,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    title: 'Diciembre 2026 cargado',
+    body: 'Ya están disponibles las ventas, compras, producción, presupuestos y movimientos de diciembre de 2026.',
+    type: NotificationType.SUCCESS,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    title: 'Aguinaldo registrado',
+    body: 'Se registró el pago de aguinaldo al personal por $8,000. Revisa el detalle en Transacciones.',
+    type: NotificationType.INFO,
+  },
+  {
+    usuarioRef: DEMO_USER_REF,
+    title: 'Cierre de año',
+    body: 'El 30 de diciembre corresponde la segunda quincena y el cierre de presupuestos de diciembre.',
+    type: NotificationType.INFO,
   },
 ];
 
@@ -1285,11 +1630,51 @@ export const productos: SeedProduct[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Demanda diaria de noviembre 2026 (ventas + producción)
+// Operación de la tortillería: noviembre y diciembre de 2026
 // ---------------------------------------------------------------------------
 
-/** Noviembre 2026: el día 1 es domingo; se opera del 2 al 30. */
-const DIAS_OPERACION = Array.from({ length: 29 }, (_, i) => i + 2);
+interface PeriodoOperacion {
+  year: number;
+  /** Mes 1-based. */
+  month: number;
+  /** Días del mes con operación (se excluyen los días de cierre). */
+  dias: number[];
+  /** Día del mes en que inicia cada semana de producción. */
+  semanas: number[];
+  /** Días de reposición semanal de insumos (previos al lote de la semana). */
+  reposiciones: number[];
+  /** Multiplicador de demanda por temporada. */
+  demanda: number;
+  /** Prefijo de folios de compra. */
+  folio: string;
+}
+
+const rangoDias = (desde: number, hasta: number) =>
+  Array.from({ length: hasta - desde + 1 }, (_, i) => desde + i);
+
+export const PERIODOS_OPERACION: PeriodoOperacion[] = [
+  {
+    year: DEMO_YEAR,
+    month: 11,
+    // Noviembre 2026: el día 1 es domingo; se opera del 2 al 30.
+    dias: rangoDias(2, 30),
+    semanas: [2, 9, 16, 23, 30],
+    reposiciones: [8, 15, 22],
+    demanda: 1,
+    folio: 'NOV26',
+  },
+  {
+    year: DEMO_YEAR,
+    month: 12,
+    // Diciembre 2026: operación todo el mes salvo el 25 (Navidad).
+    dias: rangoDias(1, 31).filter((dia) => dia !== 25),
+    semanas: [1, 7, 14, 21, 28],
+    reposiciones: [6, 13, 20, 27],
+    // Temporada navideña: la demanda sube ~15%.
+    demanda: 1.15,
+    folio: 'DIC26',
+  },
+];
 
 /** Factor de demanda por día de la semana (0 = domingo). */
 const FACTOR_DIA = [0.7, 0.95, 1.0, 1.02, 1.05, 1.15, 1.3];
@@ -1305,63 +1690,66 @@ const DEMANDA_BASE: Array<{ product: string; base: number }> = [
 
 const round3 = (value: number) => Math.round(value * 1000) / 1000;
 
-const fechaNoviembre = (dia: number) => `2026-11-${String(dia).padStart(2, '0')}`;
+const fecha = (p: PeriodoOperacion, dia: number) =>
+  `${p.year}-${String(p.month).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
 
-const diaSemana = (dia: number) => new Date(Date.UTC(2026, 10, dia)).getUTCDay();
+const diaSemana = (p: PeriodoOperacion, dia: number) =>
+  new Date(Date.UTC(p.year, p.month - 1, dia)).getUTCDay();
 
-const demandaDelDia = (dia: number) =>
+const demandaDelDia = (p: PeriodoOperacion, dia: number) =>
   DEMANDA_BASE.map(({ product, base }) => ({
     product,
-    quantity: round3(base * FACTOR_DIA[diaSemana(dia)]),
+    quantity: round3(base * p.demanda * FACTOR_DIA[diaSemana(p, dia)]),
   }));
 
-/** Lunes de cada semana operativa de noviembre 2026. */
-const LUNES = [2, 9, 16, 23, 30];
-
-const diasDeLaSemana = (lunes: number) =>
-  DIAS_OPERACION.filter((dia) => dia >= lunes && dia < lunes + 7);
-
 // --- Ventas: un corte diario con todos los productos ---
-export const ventas: SeedSale[] = DIAS_OPERACION.map((dia) => {
-  const esViernes = diaSemana(dia) === 5;
-  const esDomingo = diaSemana(dia) === 0;
-
-  return {
-    cuentaRef: esViernes ? 2 : 1,
-    date: fechaNoviembre(dia),
-    customerName: esViernes ? 'Taquería El Paseo' : 'Mostrador',
-    paymentMethod: esViernes ? PaymentMethod.BANK_TRANSFER : PaymentMethod.CASH,
-    discount: esViernes ? 60 : 0,
-    notes: esViernes
-      ? 'Pedido de mayoreo'
-      : esDomingo
-        ? 'Corte de caja dominical'
-        : 'Corte de caja del día',
-    items: demandaDelDia(dia),
-  };
-});
-
-// --- Producción: lote semanal que cubre la demanda de la semana + 5% ---
-export const producciones: SeedProduction[] = LUNES.flatMap((lunes) => {
-  const dias = diasDeLaSemana(lunes);
-
-  return DEMANDA_BASE.map(({ product }) => {
-    const demanda = dias.reduce((sum, dia) => {
-      const item = demandaDelDia(dia).find((i) => i.product === product);
-      return sum + (item?.quantity ?? 0);
-    }, 0);
+export const ventas: SeedSale[] = PERIODOS_OPERACION.flatMap((p) =>
+  p.dias.map((dia) => {
+    const esViernes = diaSemana(p, dia) === 5;
+    const esDomingo = diaSemana(p, dia) === 0;
+    const esNochebuena = p.month === 12 && dia === 24;
 
     return {
-      product,
-      date: fechaNoviembre(lunes),
-      quantity: round3(demanda * 1.05),
-      notes: `Lote semanal ${fechaNoviembre(lunes)}`,
+      cuentaRef: esViernes ? 2 : 1,
+      date: fecha(p, dia),
+      customerName: esViernes ? 'Taquería El Paseo' : 'Mostrador',
+      paymentMethod: esViernes ? PaymentMethod.BANK_TRANSFER : PaymentMethod.CASH,
+      discount: esViernes ? 60 : 0,
+      notes: esViernes
+        ? 'Pedido de mayoreo'
+        : esNochebuena
+          ? 'Corte de Nochebuena'
+          : esDomingo
+            ? 'Corte de caja dominical'
+            : 'Corte de caja del día',
+      items: demandaDelDia(p, dia),
     };
-  });
-});
+  }),
+);
+
+// --- Producción: lote semanal que cubre la demanda de la semana + 5% ---
+export const producciones: SeedProduction[] = PERIODOS_OPERACION.flatMap((p) =>
+  p.semanas.flatMap((inicio) => {
+    const dias = p.dias.filter((dia) => dia >= inicio && dia < inicio + 7);
+
+    return DEMANDA_BASE.map(({ product }) => {
+      const demanda = dias.reduce((sum, dia) => {
+        const item = demandaDelDia(p, dia).find((i) => i.product === product);
+        return sum + (item?.quantity ?? 0);
+      }, 0);
+
+      return {
+        product,
+        date: fecha(p, inicio),
+        quantity: round3(demanda * 1.05),
+        notes: `Lote semanal ${fecha(p, inicio)}`,
+      };
+    });
+  }),
+);
 
 // --- Compras: carga inicial + reposición semanal por proveedor ---
-const compraSemanal = (date: string, folio: string): SeedPurchase[] => [
+const compraSemanal = (date: string, folio: string, factor: number): SeedPurchase[] => [
   {
     supplier: 'Masa y Nixtamal del Valle',
     cuentaRef: 2,
@@ -1369,7 +1757,7 @@ const compraSemanal = (date: string, folio: string): SeedPurchase[] => [
     invoiceNumber: `${folio}-A`,
     paymentMethod: PaymentMethod.BANK_TRANSFER,
     notes: 'Reposición semanal de masa',
-    items: [{ supply: 'Masa de maíz', quantity: 700, unitCost: 12 }],
+    items: [{ supply: 'Masa de maíz', quantity: round3(700 * factor), unitCost: 12 }],
   },
   {
     supplier: 'Harinas del Norte',
@@ -1379,10 +1767,10 @@ const compraSemanal = (date: string, folio: string): SeedPurchase[] => [
     paymentMethod: PaymentMethod.BANK_TRANSFER,
     notes: 'Reposición semanal de insumos secos',
     items: [
-      { supply: 'Harina de trigo', quantity: 25, unitCost: 20 },
-      { supply: 'Manteca vegetal', quantity: 7, unitCost: 38 },
-      { supply: 'Aceite vegetal', quantity: 14, unitCost: 32 },
-      { supply: 'Sal', quantity: 4, unitCost: 12 },
+      { supply: 'Harina de trigo', quantity: round3(25 * factor), unitCost: 20 },
+      { supply: 'Manteca vegetal', quantity: round3(7 * factor), unitCost: 38 },
+      { supply: 'Aceite vegetal', quantity: round3(14 * factor), unitCost: 32 },
+      { supply: 'Sal', quantity: round3(4 * factor), unitCost: 12 },
     ],
   },
   {
@@ -1392,57 +1780,71 @@ const compraSemanal = (date: string, folio: string): SeedPurchase[] => [
     invoiceNumber: `${folio}-C`,
     paymentMethod: PaymentMethod.CASH,
     notes: 'Reposición semanal de bolsas',
-    items: [{ supply: 'Bolsas de plástico', quantity: 15, unitCost: 35 }],
+    items: [{ supply: 'Bolsas de plástico', quantity: round3(15 * factor), unitCost: 35 }],
   },
 ];
 
-export const compras: SeedPurchase[] = [
-  {
-    supplier: 'Masa y Nixtamal del Valle',
-    cuentaRef: 2,
-    date: '2026-11-01',
-    invoiceNumber: 'NOV26-001',
-    paymentMethod: PaymentMethod.BANK_TRANSFER,
-    notes: 'Carga inicial de masa del mes',
-    items: [{ supply: 'Masa de maíz', quantity: 700, unitCost: 12 }],
-  },
-  {
-    supplier: 'Harinas del Norte',
-    cuentaRef: 2,
-    date: '2026-11-01',
-    invoiceNumber: 'NOV26-002',
-    paymentMethod: PaymentMethod.BANK_TRANSFER,
-    notes: 'Carga inicial de insumos secos',
-    items: [
-      { supply: 'Harina de trigo', quantity: 60, unitCost: 20 },
-      { supply: 'Manteca vegetal', quantity: 12, unitCost: 38 },
-      { supply: 'Aceite vegetal', quantity: 20, unitCost: 32 },
-      { supply: 'Sal', quantity: 10, unitCost: 12 },
-    ],
-  },
-  {
-    supplier: 'Insumos y Empaques Regiomontanos',
-    cuentaRef: 1,
-    date: '2026-11-01',
-    invoiceNumber: 'NOV26-003',
-    paymentMethod: PaymentMethod.CASH,
-    notes: 'Carga inicial de empaques y agua',
-    items: [
-      { supply: 'Bolsas de plástico', quantity: 20, unitCost: 35 },
-      { supply: 'Papel encerado', quantity: 10, unitCost: 28 },
-      { supply: 'Agua purificada', quantity: 200, unitCost: 2.5 },
-    ],
-  },
-  {
-    supplier: 'Gas Express del Norte',
-    cuentaRef: 1,
-    date: '2026-11-01',
-    invoiceNumber: 'NOV26-004',
-    paymentMethod: PaymentMethod.CASH,
-    notes: 'Carga de gas del mes',
-    items: [{ supply: 'Gas LP', quantity: 60, unitCost: 22 }],
-  },
-  ...compraSemanal('2026-11-08', 'NOV26-005'),
-  ...compraSemanal('2026-11-15', 'NOV26-008'),
-  ...compraSemanal('2026-11-22', 'NOV26-011'),
-];
+const compraInicial = (date: string, folio: string, factor: number): SeedPurchase[] => {
+  const f = (n: number) => round3(n * factor);
+
+  return [
+    {
+      supplier: 'Masa y Nixtamal del Valle',
+      cuentaRef: 2,
+      date,
+      invoiceNumber: `${folio}-001`,
+      paymentMethod: PaymentMethod.BANK_TRANSFER,
+      notes: 'Carga inicial de masa del mes',
+      items: [{ supply: 'Masa de maíz', quantity: f(700), unitCost: 12 }],
+    },
+    {
+      supplier: 'Harinas del Norte',
+      cuentaRef: 2,
+      date,
+      invoiceNumber: `${folio}-002`,
+      paymentMethod: PaymentMethod.BANK_TRANSFER,
+      notes: 'Carga inicial de insumos secos',
+      items: [
+        { supply: 'Harina de trigo', quantity: f(60), unitCost: 20 },
+        { supply: 'Manteca vegetal', quantity: f(12), unitCost: 38 },
+        { supply: 'Aceite vegetal', quantity: f(20), unitCost: 32 },
+        { supply: 'Sal', quantity: f(10), unitCost: 12 },
+      ],
+    },
+    {
+      supplier: 'Insumos y Empaques Regiomontanos',
+      cuentaRef: 1,
+      date,
+      invoiceNumber: `${folio}-003`,
+      paymentMethod: PaymentMethod.CASH,
+      notes: 'Carga inicial de empaques y agua',
+      items: [
+        { supply: 'Bolsas de plástico', quantity: f(20), unitCost: 35 },
+        { supply: 'Papel encerado', quantity: f(10), unitCost: 28 },
+        { supply: 'Agua purificada', quantity: f(200), unitCost: 2.5 },
+      ],
+    },
+    {
+      supplier: 'Gas Express del Norte',
+      cuentaRef: 1,
+      date,
+      invoiceNumber: `${folio}-004`,
+      paymentMethod: PaymentMethod.CASH,
+      notes: 'Carga de gas del mes',
+      items: [{ supply: 'Gas LP', quantity: f(60), unitCost: 22 }],
+    },
+  ];
+};
+
+export const compras: SeedPurchase[] = PERIODOS_OPERACION.flatMap((p) => {
+  const inicial = compraInicial(fecha(p, 1), p.folio, p.demanda);
+  const semanales = p.reposiciones.flatMap((dia, i) =>
+    compraSemanal(
+      fecha(p, dia),
+      `${p.folio}-${String(5 + i * 3).padStart(3, '0')}`,
+      p.demanda,
+    ),
+  );
+
+  return [...inicial, ...semanales];
+});

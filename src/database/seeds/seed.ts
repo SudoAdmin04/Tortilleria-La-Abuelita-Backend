@@ -16,8 +16,8 @@ import { UsersService } from '../../modules/users/users.service';
  *
  * Ejecuta el mismo seed idempotente que `GET /api/seed`:
  * - roles, pantallas, usuarios de configuración y permisos RBAC,
- * - catálogo financiero + operación completa de la tortillería de noviembre 2026
- *   para el usuario demo (`demo@tortilleria.local`).
+ * - catálogo financiero + operación completa de la tortillería de noviembre y
+ *   diciembre de 2026 para el usuario demo (`claudiaHueda@tortilleria.com`).
  *
  * Si además se define `SEED_USER_EMAIL`, crea (o reutiliza) ese usuario como
  * Administrador General con cuentas base. Sirve para conservar un acceso propio
@@ -90,7 +90,7 @@ async function main() {
       console.log(`- ${u.email} / ${u.password} (${u.name})`);
     }
     console.log(`\nUsuario demo: ${DEMO_USER_EMAIL} / ${DEMO_USER_PASSWORD}`);
-    console.log('Datos demo: noviembre 2026 (finanzas, ventas, compras, producción e inventario).');
+    console.log('Datos demo: noviembre y diciembre 2026 (finanzas, ventas, compras, producción e inventario).');
   } finally {
     await app.close();
   }
